@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAITINLINE - Our Staff</title>
+    <style>
+        /* --- General Reset & Typography --- */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            min-height: 70vh; /* Ensure some vertical space */
+        }
+
+        h1, h2, h3 {
+            color: #007bff;
+        }
+
+        /* --- Header and Navigation --- */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative; /* Essential for absolute menu positioning */
+        }
+
+        header h1 {
+            margin: 0;
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Hamburger Icon */
+        .menu-icon {
+            cursor: pointer;
+            font-size: 30px;
+            display: block;
+            user-select: none;
+            z-index: 1001; /* Above the menu */
+        }
+
+        /* Navigation Menu List (Mobile/Default) */
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: absolute;
+            top: 100%; /* Start right below the header */
+            right: 0;
+            width: 100%;
+            background-color: #007bff;
+            display: none; /* Hidden by default for mobile */
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-menu.open {
+            display: flex; /* Show when 'open' class is toggled */
+        }
+
+        .nav-menu li {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background-color: #0056b3;
+        }
+
+        /* Desktop View (Menu becomes inline) */
+        @media (min-width: 768px) {
+            .menu-icon {
+                display: none; /* Hide icon on desktop */
+            }
+            .nav-menu {
+                position: static;
+                display: flex !important; /* Force display on desktop */
+                flex-direction: row;
+                width: auto;
+                background-color: transparent;
+                box-shadow: none;
+            }
+            .nav-menu li {
+                border-top: none;
+            }
+            .nav-menu a {
+                padding: 5px 10px;
+            }
+        }
+
+        /* --- Image Styling --- */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        /* --- Staff Layout --- */
+        .staff-section {
+            margin-bottom: 40px;
+            border-left: 5px solid #007bff;
+            padding-left: 15px;
+        }
+        .staff-section h3 {
+            color: #28a745;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .staff-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .staff-card {
+            background: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .staff-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .staff-card h4 {
+            margin: 5px 0;
+            color: #0056b3;
+        }
+
+
+        /* --- Form, Table, Button, Footer Styles (Included for completeness) --- */
+        fieldset {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #007bff;
+            padding: 0 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="datetime-local"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e9ecef;
+            color: #333;
+        }
+
+        /* --- Button Styling --- */
+        button, a.button {
+            background-color: #28a745; 
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            display: inline-block;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        button:hover, a.button:hover {
+            background-color: #218838;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>WAITINLINE</h1>
+        <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+        <nav>
+            <ul id="mainMenu" class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="prices.html">Prices</a></li>
+                <li><a href="form.html">Hire a Waiter</a></li>
+                <li><a href="staff.html" class="active">Our Staff</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Meet Our Line-Aide Professionals</h2>
+        <p>Choose the level of experience you need. Our tiered system ensures the perfect match for the complexity and duration of your wait.</p>
+        
+        <img src="images/hrteam.webp" alt="A team of professional line waiters" style="width:100%; max-width:600px; margin-bottom: 20px;">
+        
+        <section class="staff-section">
+            <h3>⭐ Advanced Tier (3 Staff)</h3>
+            <p>Our veterans, ready for overnight waits, high-value tickets, and extreme weather conditions. Minimum 100 completed jobs.</p>
+            <div class="staff-container">
+                <div class="staff-card">
+                    <img src="images/davidpfp.webp" alt="Advanced Staff 1 Profile">
+                    <h4>Ethan Rolland</h4>
+                    <p>150+ Jobs | 4.9 Rating</p>
+                </div>
+                <div class="staff-card">
+                    <img src="images/SCpfp.webp" alt="Advanced Staff 2 Profile">
+                    <h4>Sophia Chen</h4>
+                    <p>125+ Jobs | 5.0 Rating</p>
+                </div>
+                <div class="staff-card">
+                    <img src="images/EMpfp.webp" alt="Advanced Staff 3 Profile">
+                    <h4>David Kim</h4>
+                    <p>108+ Jobs | 4.8 Rating</p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="staff-section">
+            <h3>🤝 Intermediate Tier (3 Staff)</h3>
+            <p>Reliable and experienced, ideal for standard high-demand lines like restaurant openings or popular sales. Minimum 20 completed jobs.</p>
+            <div class="staff-container">
+                <div class="staff-card">
+                    <img src="images/MGpfp.webp" alt="Intermediate Staff 1 Profile">
+                    <h4>Maria Gomez</h4>
+                    <p>55 Jobs | 4.7 Rating</p>
+                </div>
+                <div class="staff-card">
+                    <img src="images/AJpfp.webp" alt="Intermediate Staff 2 Profile">
+                    <h4>Alex Jones</h4>
+                    <p>32 Jobs | 4.6 Rating</p>
+                </div>
+                <div class="staff-card">
+                    <img src="images/BSpfp.webp" alt="Intermediate Staff 3 Profile">
+                    <h4>Ben Smith</h4>
+                    <p>28 Jobs | 4.9 Rating</p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="staff-section">
+            <h3>🌱 Beginner Tier (2 Staff)</h3>
+            <p>Perfect for short, low-stakes queues like DMV appointments or bank lines. Fully vetted and eager to build their reputation! 0-19 completed jobs.</p>
+            <div class="staff-container">
+                <div class="staff-card">
+                    <img src="images/CBpfp.webp" alt="Beginner Staff 1 Profile">
+                    <h4>Chloe Brown</h4>
+                    <p>10 Jobs | 4.5 Rating</p>
+                </div>
+                <div class="staff-card">
+                    <img src="images/RLpfp.webp" alt="Beginner Staff 2 Profile">
+                    <h4>Ryan Lee</h4>
+                    <p>5 Jobs | 4.4 Rating</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 WAITINLINE Services</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mainMenu');
+            menu.classList.toggle('open');
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuLinks = document.querySelectorAll('.nav-menu a');
+            const menu = document.getElementById('mainMenu');
+            
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    // Only close the menu automatically if on a mobile size
+                    if (menu.classList.contains('open') && window.innerWidth < 768) {
+                        menu.classList.remove('open');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

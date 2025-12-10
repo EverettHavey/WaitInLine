@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAITINLINE - Pricing</title>
+    <style>
+        /* [CSS from index.html repeated here] */
+        /* --- General Reset & Typography --- */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            min-height: 70vh;
+        }
+
+        h1, h2, h3 {
+            color: #007bff;
+        }
+
+        /* --- Header and Navigation --- */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            color: white;
+            font-size: 24px;
+        }
+
+        /* Hamburger Icon */
+        .menu-icon {
+            cursor: pointer;
+            font-size: 30px;
+            display: block;
+            user-select: none;
+            z-index: 1001;
+        }
+
+        /* Navigation Menu List (Mobile/Default) */
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100%;
+            background-color: #007bff;
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-menu.open {
+            display: flex;
+        }
+
+        .nav-menu li {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background-color: #0056b3;
+        }
+
+        /* Desktop View (Menu becomes inline) */
+        @media (min-width: 768px) {
+            .menu-icon {
+                display: none;
+            }
+            .nav-menu {
+                position: static;
+                display: flex !important;
+                flex-direction: row;
+                width: auto;
+                background-color: transparent;
+                box-shadow: none;
+            }
+            .nav-menu li {
+                border-top: none;
+            }
+            .nav-menu a {
+                padding: 5px 10px;
+            }
+        }
+
+        /* --- Image Styling --- */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        /* --- Staff Layout (New styles for staff.html) --- */
+        .staff-section {
+            margin-bottom: 40px;
+            border-left: 5px solid #007bff;
+            padding-left: 15px;
+        }
+        .staff-section h3 {
+            color: #28a745;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .staff-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .staff-card {
+            background: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .staff-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .staff-card h4 {
+            margin: 5px 0;
+            color: #0056b3;
+        }
+
+        /* --- Form and Table Styling --- */
+        fieldset {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #007bff;
+            padding: 0 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="datetime-local"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e9ecef;
+            color: #333;
+        }
+
+        /* --- Button Styling --- */
+        button, a.button {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            display: inline-block;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        button:hover, a.button:hover {
+            background-color: #218838;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>WAITINLINE</h1>
+        <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+        <nav>
+            <ul id="mainMenu" class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="prices.html" class="active">Prices</a></li>
+                <li><a href="form.html">Hire a Waiter</a></li>
+                <li><a href="staff.html">Our Staff</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Our Transparent Pricing</h2>
+        <p>Our rates are determined by the demand, location, and estimated wait time. All prices are clearly agreed upon before booking.</p>
+        
+        <img src="images/image.webp" alt="A detailed price list table graphic" style="width:100%; max-width:600px;">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Service Type</th>
+                    <th>Average Hourly Rate (Min.)</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Standard Queue (DMV, Bank)</td>
+                    <td>$20 - $35</td>
+                    <td>Low demand lines.</td>
+                </tr>
+                <tr>
+                <td>High Demand (Tickets, Launches)</td>
+                <td>$35 - $60+</td>
+                <td>High-profile events and limited releases.</td>
+            </tr>
+            <tr>
+                <td>Overnight / Special Requests</td>
+                <td>Custom Quote</td>
+                <td>Requires advance notice and specific agreement.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Ready to save time? <a href="form.html" class="button">Start your booking here.</a></p>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 WAITINLINE Services</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mainMenu');
+            menu.classList.toggle('open');
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuLinks = document.querySelectorAll('.nav-menu a');
+            const menu = document.getElementById('mainMenu');
+            
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    // Only close the menu automatically if on a mobile size
+                    if (menu.classList.contains('open') && window.innerWidth < 768) {
+                        menu.classList.remove('open');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
